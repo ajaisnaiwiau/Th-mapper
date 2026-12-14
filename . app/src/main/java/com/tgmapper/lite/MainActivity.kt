@@ -1,15 +1,30 @@
+
 package com.tgmapper.lite
 
 import android.app.Activity
 import android.os.Bundle
 import android.graphics.Color
 import android.view.Gravity
+import android.view.View
 import android.widget.*
+import android.os.Handler
+import android.os.Looper
 
 class MainActivity : Activity() {
 
+    private val handler = Handler(Looper.getMainLooper())
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
+        try {
+            criarInterface()
+        } catch (e: Exception) {
+            mostrarErro()
+        }
+    }
+
+    private fun criarInterface() {
 
         val layout = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
@@ -34,10 +49,11 @@ class MainActivity : Activity() {
 
         val startButton = Button(this).apply {
             text = "INICIAR MAPEAMENTO"
+
             setOnClickListener {
                 Toast.makeText(
                     this@MainActivity,
-                    "Configuração iniciada",
+                    "TG Mapper Lite iniciado!",
                     Toast.LENGTH_SHORT
                 ).show()
             }
@@ -45,6 +61,10 @@ class MainActivity : Activity() {
 
         val settingsButton = Button(this).apply {
             text = "CONFIGURAÇÕES"
+
+            setOnClickListener {
+                abrirConfiguracoes()
+            }
         }
 
         layout.addView(title)
@@ -53,5 +73,29 @@ class MainActivity : Activity() {
         layout.addView(settingsButton)
 
         setContentView(layout)
+    }
+
+    private fun abrirConfiguracoes() {
+        Toast.makeText(
+            this,
+            "Configurações do TG Mapper Lite",
+            Toast.LENGTH_SHORT
+        ).show()
+    }
+
+    private fun mostrarErro() {
+        val message = TextView(this).apply {
+            text = "Não foi possível iniciar o TG Mapper Lite."
+            textSize = 18f
+            setTextColor(Color.WHITE)
+            gravity = Gravity.CENTER
+        }
+
+        setContentView(message)
+    }
+
+    override fun onDestroy() {
+        handler.removeCallbacksAndMessages(null)
+        super.onDestroy()
     }
 }
